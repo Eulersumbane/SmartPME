@@ -148,6 +148,8 @@ $("formVenda").addEventListener("submit", function (e) {
   guardar();
   mostrar();
   $("formVenda").reset();
+  $("painel").scrollIntoView();
+  $("formDespesa").reset();
 });
 
 // ===== 6. Adicionar produto =====
