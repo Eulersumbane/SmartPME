@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPME</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="menu">
+            <div class="marca"><strong>SmartPME</strong> <span>Planeie. Gerencie. Cresca</span>
+            </div>
+
+            <nav>
+                <a href="#Painel">Painel</a>
+                <a href="#">Vendas</a>
+                <a href="#">Stock</a>
+                <a href="#">Financas</a>
+            </nav>
+        </header>
+        <main>
+            <section id="painel">
+                <h1>Painel de Hoje</h1>
+                <p class="nota">Loja de demonstracao</p>
+                <div class="cartoes">
+                    <article class="cartao">
+                        <h3>Vendas de Hoje</h3>
+                        <p class="valor" id="totalVendas">1795Mts</p>
+                    </article>
+                    <article class="cartao">
+                        <h3>Despesas de Hoje</h3>
+                        <p class="valor" id="totalDespesas">350MT</p>
+                    </article>
+                    <article class="cartao">
+                        <h3>Saldo de Hoje</h3>
+                        <p class="valor positivo" id="saldo">1445MT</p>
+                    </article>
+                    <article class="cartao aviso">
+                        <h3>Produtos em falta</h3>
+                        <p class="valor" id="totalAlertas">2</p>
+                    </article>
+                </div>
+
+                <div class="caixa">
+                    <h2>Alertas de stock miiinimo</h2>
+                    <ul class="alertas" id="listaAlertas">
+                        <li><span>OOleo alimentar 1L</span><span>restam 6(miinimo 10)</span></li>
+                        <li><span>Farinha de Milho 1kg</span><span>restam 3 (miinimo 8)</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="vendas">
+                <h2>Vendas</h2>
+                <div class="colunas">
+                    <form class="Caixa formulario" id="formVendas">
+                        <h3>Registar venda</h3>
+                        <label for="vendaProduto">Produto</label>
+                        <select name="venda" id="vendaProduto" required> 
+                            <option value="Esolha um Produto"></option>
+                            <option >Arroz 5kg</option>
+                            <option >OOleo alimentar 1L</option>
+                            <option >Farinha de Milho</option>
+                            <option >Sabao em barra </option>
+                        </select>
+
+                        <label for="vendaQuantidade">Quantidade</label>
+                        <input type="number" id="vendaQuantidade" min="1" value="1" required>
+
+                        <button type="submit">Registrar venda</button>
+                    </form>
+                    <div class="caixa lista">
+                        <h3>Historico de vendas</h3>
+                        <div class="tabela">
+                            <table>
+                                <thead>
+                                    <tr><tr>Hora</tr><th>Produtos</th><th>Qtd.</th><th>Total</th></tr>
+                                </thead>
+                                <tbody id="tabelaVendas">
+                                    <tr><td>08:15</td><td>Arroz 5kg</td><td>2</td><td>900MT</td></tr>
+                                    <tr><td>10:40</td><td>OOleo alimentar 1L</td><td>3</td><td>420MT</td></tr>
+                                    <tr><td>12:05</td><td>Acucar 1</td><td>5</td><td>475MT</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="stock">
+                <h2>Stock</h2>
+
+                <div class="colunas">
+                    <form class="caixa formulario" id="formProduto">
+                        <h3>Adicionar produto</h3>
+
+                        <label for="produtoNome">Nome do produto</label>
+                        <input type="text" name="produto" id="produtoNome" required>
+
+                        <label for="produtoPreco">Preco de venda(MT)</label>
+                        <input type="text" name="preco" id="produtoPreco" min="1" required>
+
+                        <label for="produtoQuantidade">Quantidade</label>
+                        <input type="text" name="produto" id="produtoQuantidade" min="0" required>
+
+                        <label for="produtoMinimo">Stock Minimo</label>
+                        <input type="number" id="produtoMinimo" min="0" required>
+
+                        <button type="submit">Adicionar Produto</button>
+                    </form>
+                    <div class="caixa lista">
+                        <h3>Produtos</h3>
+                        <div class="tabela">
+                            <table>
+                                <thead>
+                                    <tr><th>Produto</th><th>Preco</th><th>Qtd.</th><th>Estados</th></tr>
+                                </thead>
+                                <tbody id="tabelaStock">
+                                    <tr><td>Arroz 5kg</td><td>450MT</td><td>24</td><td><span class="estado ok">Disponivil</span></td></tr>
+                                    <tr><td>Ooleo Alimentar 1L</td><td>140MT</td><td>6</td><td><span class="estado baixo">Stock baixo</span></td></tr>
+                                    <tr><td>Acucar 1 kg</td><td>95MT</td><td>40</td><td><span class="estado ok">Disponivil</span></td></tr>
+                                    <tr><td>Farinha de milho 1 kg</td><td>75MT</td><td>3</td><td><span class="estado baixo">Stock baixo</span></td></tr>
+                                    <tr><td>Sabao em barra</td><td>60MT</td><td>32</td><td><span class="estado ok">Disponivil</span></td></tr>   
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+            <section id="financas">
+                
+            </section>
+        </main>
+    </div>
+</body>
+</html>
