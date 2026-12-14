@@ -1,165 +1,189 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartPME</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartPME - Vendas, stock e finanças</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="app">
-        <header class="menu">
-            <div class="marca"><strong>SmartPME</strong> <span>Planeie. Gerencie. Cresca</span>
+
+  <div class="app">
+
+    <!-- ===== MENU ===== -->
+    <header class="menu">
+      <div class="marca">
+        <strong>SmartPME</strong>
+        <span>Planeie. Gerencie. Cresça.</span>
+      </div>
+
+      <nav>
+        <a href="#painel">Painel</a>
+        <a href="#vendas">Vendas</a>
+        <a href="#stock">Stock</a>
+        <a href="#financas">Finanças</a>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- ===== PAINEL ===== -->
+      <section id="painel">
+        <h1>Painel de hoje</h1>
+        <p class="nota">Loja de demonstração com dados fictícios.</p>
+
+        <div class="cartoes">
+          <article class="cartao">
+            <h3>Vendas de hoje</h3>
+            <p class="valor" id="totalVendas">1 795 MT</p>
+          </article>
+          <article class="cartao">
+            <h3>Despesas de hoje</h3>
+            <p class="valor" id="totalDespesas">350 MT</p>
+          </article>
+          <article class="cartao">
+            <h3>Saldo de hoje</h3>
+            <p class="valor positivo" id="saldo">1 445 MT</p>
+          </article>
+          <article class="cartao aviso">
+            <h3>Produtos em falta</h3>
+            <p class="valor" id="totalAlertas">2</p>
+          </article>
+        </div>
+
+        <div class="caixa">
+          <h2>Alertas de stock mínimo</h2>
+          <ul class="alertas" id="listaAlertas">
+            <li><span>Óleo alimentar 1 L</span> <span>restam 6 (mínimo 10)</span></li>
+            <li><span>Farinha de milho 1 kg</span> <span>restam 3 (mínimo 8)</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== VENDAS ===== -->
+      <section id="vendas">
+        <h2>Vendas</h2>
+
+        <div class="colunas">
+          <form class="caixa formulario" id="formVenda">
+            <h3>Registar venda</h3>
+
+            <label for="vendaProduto">Produto</label>
+            <select id="vendaProduto" required>
+              <option value="">Escolha um produto</option>
+              <option>Arroz 5 kg</option>
+              <option>Óleo alimentar 1 L</option>
+              <option>Açúcar 1 kg</option>
+              <option>Farinha de milho 1 kg</option>
+              <option>Sabão em barra</option>
+            </select>
+
+            <label for="vendaQuantidade">Quantidade</label>
+            <input type="number" id="vendaQuantidade" min="1" value="1" required>
+
+            <button type="submit">Registar venda</button>
+          </form>
+
+          <div class="caixa lista">
+            <h3>Histórico de vendas</h3>
+            <div class="tabela">
+              <table>
+                <thead>
+                  <tr><th>Hora</th><th>Produto</th><th>Qtd.</th><th>Total</th></tr>
+                </thead>
+                <tbody id="tabelaVendas">
+                  <tr><td>08:15</td><td>Arroz 5 kg</td><td>2</td><td>900 MT</td></tr>
+                  <tr><td>10:40</td><td>Óleo alimentar 1 L</td><td>3</td><td>420 MT</td></tr>
+                  <tr><td>12:05</td><td>Açúcar 1 kg</td><td>5</td><td>475 MT</td></tr>
+                </tbody>
+              </table>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <nav>
-                <a href="#Painel">Painel</a>
-                <a href="#">Vendas</a>
-                <a href="#">Stock</a>
-                <a href="#">Financas</a>
-            </nav>
-        </header>
-        <main>
-            <section id="painel">
-                <h1>Painel de Hoje</h1>
-                <p class="nota">Loja de demonstracao</p>
-                <div class="cartoes">
-                    <article class="cartao">
-                        <h3>Vendas de Hoje</h3>
-                        <p class="valor" id="totalVendas">1795Mts</p>
-                    </article>
-                    <article class="cartao">
-                        <h3>Despesas de Hoje</h3>
-                        <p class="valor" id="totalDespesas">350MT</p>
-                    </article>
-                    <article class="cartao">
-                        <h3>Saldo de Hoje</h3>
-                        <p class="valor positivo" id="saldo">1445MT</p>
-                    </article>
-                    <article class="cartao aviso">
-                        <h3>Produtos em falta</h3>
-                        <p class="valor" id="totalAlertas">2</p>
-                    </article>
-                </div>
+      <!-- ===== STOCK ===== -->
+      <section id="stock">
+        <h2>Stock</h2>
 
-                <div class="caixa">
-                    <h2>Alertas de stock miiinimo</h2>
-                    <ul class="alertas" id="listaAlertas">
-                        <li><span>OOleo alimentar 1L</span><span>restam 6(miinimo 10)</span></li>
-                        <li><span>Farinha de Milho 1kg</span><span>restam 3 (miinimo 8)</span></li>
-                    </ul>
-                </div>
-            </section>
+        <div class="colunas">
+          <form class="caixa formulario" id="formProduto">
+            <h3>Adicionar produto</h3>
 
-            <section id="vendas">
-                <h2>Vendas</h2>
-                <div class="colunas">
-                    <form class="Caixa formulario" id="formVendas">
-                        <h3>Registar venda</h3>
-                        <label for="vendaProduto">Produto</label>
-                        <select name="venda" id="vendaProduto" required> 
-                            <option value="Esolha um Produto"></option>
-                            <option >Arroz 5kg</option>
-                            <option >OOleo alimentar 1L</option>
-                            <option >Farinha de Milho</option>
-                            <option >Sabao em barra </option>
-                        </select>
+            <label for="produtoNome">Nome do produto</label>
+            <input type="text" id="produtoNome" required>
 
-                        <label for="vendaQuantidade">Quantidade</label>
-                        <input type="number" id="vendaQuantidade" min="1" value="1" required>
+            <label for="produtoPreco">Preço de venda (MT)</label>
+            <input type="number" id="produtoPreco" min="1" required>
 
-                        <button type="submit">Registrar venda</button>
-                    </form>
-                    <div class="caixa lista">
-                        <h3>Historico de vendas</h3>
-                        <div class="tabela">
-                            <table>
-                                <thead>
-                                    <tr><tr>Hora</tr><th>Produtos</th><th>Qtd.</th><th>Total</th></tr>
-                                </thead>
-                                <tbody id="tabelaVendas">
-                                    <tr><td>08:15</td><td>Arroz 5kg</td><td>2</td><td>900MT</td></tr>
-                                    <tr><td>10:40</td><td>OOleo alimentar 1L</td><td>3</td><td>420MT</td></tr>
-                                    <tr><td>12:05</td><td>Acucar 1</td><td>5</td><td>475MT</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section id="stock">
-                <h2>Stock</h2>
+            <label for="produtoQuantidade">Quantidade</label>
+            <input type="number" id="produtoQuantidade" min="0" required>
 
-                <div class="colunas">
-                    <form class="caixa formulario" id="formProduto">
-                        <h3>Adicionar produto</h3>
+            <label for="produtoMinimo">Stock mínimo</label>
+            <input type="number" id="produtoMinimo" min="0" required>
 
-                        <label for="produtoNome">Nome do produto</label>
-                        <input type="text" name="produto" id="produtoNome" required>
+            <button type="submit">Adicionar produto</button>
+          </form>
 
-                        <label for="produtoPreco">Preco de venda(MT)</label>
-                        <input type="text" name="preco" id="produtoPreco" min="1" required>
+          <div class="caixa lista">
+            <h3>Produtos</h3>
+            <div class="tabela">
+              <table>
+                <thead>
+                  <tr><th>Produto</th><th>Preço</th><th>Qtd.</th><th>Estado</th></tr>
+                </thead>
+                <tbody id="tabelaStock">
+                  <tr><td>Arroz 5 kg</td><td>450 MT</td><td>24</td><td><span class="estado ok">Disponível</span></td></tr>
+                  <tr><td>Óleo alimentar 1 L</td><td>140 MT</td><td>6</td><td><span class="estado baixo">Stock baixo</span></td></tr>
+                  <tr><td>Açúcar 1 kg</td><td>95 MT</td><td>40</td><td><span class="estado ok">Disponível</span></td></tr>
+                  <tr><td>Farinha de milho 1 kg</td><td>75 MT</td><td>3</td><td><span class="estado baixo">Stock baixo</span></td></tr>
+                  <tr><td>Sabão em barra</td><td>60 MT</td><td>32</td><td><span class="estado ok">Disponível</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
 
-                        <label for="produtoQuantidade">Quantidade</label>
-                        <input type="text" name="produto" id="produtoQuantidade" min="0" required>
+      <!-- ===== FINANÇAS ===== -->
+      <section id="financas">
+        <h2>Finanças</h2>
 
-                        <label for="produtoMinimo">Stock Minimo</label>
-                        <input type="number" id="produtoMinimo" min="0" required>
+        <div class="colunas">
+          <form class="caixa formulario" id="formDespesa">
+            <h3>Registar despesa</h3>
 
-                        <button type="submit">Adicionar Produto</button>
-                    </form>
-                    <div class="caixa lista">
-                        <h3>Produtos</h3>
-                        <div class="tabela">
-                            <table>
-                                <thead>
-                                    <tr><th>Produto</th><th>Preco</th><th>Qtd.</th><th>Estados</th></tr>
-                                </thead>
-                                <tbody id="tabelaStock">
-                                    <tr><td>Arroz 5kg</td><td>450MT</td><td>24</td><td><span class="estado ok">Disponivil</span></td></tr>
-                                    <tr><td>Ooleo Alimentar 1L</td><td>140MT</td><td>6</td><td><span class="estado baixo">Stock baixo</span></td></tr>
-                                    <tr><td>Acucar 1 kg</td><td>95MT</td><td>40</td><td><span class="estado ok">Disponivil</span></td></tr>
-                                    <tr><td>Farinha de milho 1 kg</td><td>75MT</td><td>3</td><td><span class="estado baixo">Stock baixo</span></td></tr>
-                                    <tr><td>Sabao em barra</td><td>60MT</td><td>32</td><td><span class="estado ok">Disponivil</span></td></tr>   
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
+            <label for="despesaDescricao">Descrição</label>
+            <input type="text" id="despesaDescricao" required>
 
-            </section>
-            <section id="financas">
-                <h2>Financas</h2>
-                <div class="colunas">
-                    <form class="caixa formulario" id="formDespesa">
-                        <h3>Registar despesa</h3>
-                        <label for="despesaDescricao">Descricao</label>
-                        <input type="text" name="descricao" id="despesaDescricao" required>
+            <label for="despesaValor">Valor (MT)</label>
+            <input type="number" id="despesaValor" min="1" required>
 
-                        <label for="despesaValor">Valor(MT)</label>
-                        <input type="number" name="valor" id="despesaValor" min="1" required>
+            <button type="submit">Registar despesa</button>
+          </form>
 
-                        <button type="submit">Resgistar despesa</button>
-                    </form>
-                    <div class="caixa lista">
-                        <h3>Movimentos</h3>
-                        <div class="tabela">
-                            <table>
-                                <thead>
-                                    <tr><th>Descricao</th><th>Tipo</th><th>Valor</th></tr>
-                                </thead>
-                                <tbody id="tabelaMovimento">
-                                    <tr><td>Venda: Arroz 5kg</td><td>Receita</td><td class="positivo">+900MT</td></tr>
-                                    <tr><td>Venda: Oleo alimentar 1L</td><td>Receita</td><td class="positivo">+420MT</td></tr>
-                                    <tr><td>Transporte de mercadoria</td><td>Despesa</td><td class="negativo">-350MT</td></tr>
-                                    <tr><td>Venda: Acucar 1 kg</td><td>Receita</td><td class="positivo">+475MT</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-    </div>
+          <div class="caixa lista">
+            <h3>Movimentos</h3>
+            <div class="tabela">
+              <table>
+                <thead>
+                  <tr><th>Descrição</th><th>Tipo</th><th>Valor</th></tr>
+                </thead>
+                <tbody id="tabelaMovimentos">
+                  <tr><td>Venda: Arroz 5 kg</td><td>Receita</td><td class="positivo">+900 MT</td></tr>
+                  <tr><td>Venda: Óleo alimentar 1 L</td><td>Receita</td><td class="positivo">+420 MT</td></tr>
+                  <tr><td>Transporte de mercadoria</td><td>Despesa</td><td class="negativo">-350 MT</td></tr>
+                  <tr><td>Venda: Açúcar 1 kg</td><td>Receita</td><td class="positivo">+475 MT</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
