@@ -129,7 +129,35 @@
 
             </section>
             <section id="financas">
-                
+                <h2>Financas</h2>
+                <div class="colunas">
+                    <form class="caixa formulario" id="formDespesa">
+                        <h3>Registar despesa</h3>
+                        <label for="despesaDescricao">Descricao</label>
+                        <input type="text" name="descricao" id="despesaDescricao" required>
+
+                        <label for="despesaValor">Valor(MT)</label>
+                        <input type="number" name="valor" id="despesaValor" min="1" required>
+
+                        <button type="submit">Resgistar despesa</button>
+                    </form>
+                    <div class="caixa lista">
+                        <h3>Movimentos</h3>
+                        <div class="tabela">
+                            <table>
+                                <thead>
+                                    <tr><th>Descricao</th><th>Tipo</th><th>Valor</th></tr>
+                                </thead>
+                                <tbody id="tabelaMovimento">
+                                    <tr><td>Venda: Arroz 5kg</td><td>Receita</td><td class="positivo">+900MT</td></tr>
+                                    <tr><td>Venda: Oleo alimentar 1L</td><td>Receita</td><td class="positivo">+420MT</td></tr>
+                                    <tr><td>Transporte de mercadoria</td><td>Despesa</td><td class="negativo">-350MT</td></tr>
+                                    <tr><td>Venda: Acucar 1 kg</td><td>Receita</td><td class="positivo">+475MT</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
             </section>
         </main>
     </div>

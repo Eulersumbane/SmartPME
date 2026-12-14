@@ -1,7 +1,307 @@
 @charset "UTF-8";
 
+:root{
+    --azul-escuro: #0D2340;
+    --azul:#15355B;
+    --verde:#2A8262;
+    --amarelo:#E8AB28;
+    --vermelho:#AE4949;
+
+    --fundo:#F5F7FA;
+    --borda:#E0E6EC;
+    --texto:#222B36;
+    --cinza:#657180;
+}
+
+
 *{
     margin: 0;
     padding:0;
     box-sizing: border-box ;
 }
+
+body{
+    font-family:"Segoe UI", Roboto, Arial, sans-serif;
+    background:var(--fundo);
+    color:var(--texto);
+    line-height: 1.5;
+}
+
+h1,h2,h3{
+    color: var(--azul-escuro);
+    line-height: 1.2;
+}
+
+h1{
+    font-size: 1.8rem;
+}
+h2{
+    font-size:1.4rem;
+    margin-bottom:16px;
+}
+h3{
+    font-size: 1rem;
+}
+
+
+.app{
+    display: flex;
+    min-height:100vh;
+}
+
+.menu{
+    display: flex;
+    flex-direction: column;
+    gap:32px;
+    flex: 0 0 220px;
+    padding:24px 16px;
+    background: var(--azul-escuro);
+    color: white;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.marca{
+    display: flex;
+    flex-direction: column;
+    padding: 0 12px;
+}
+.marca strong{
+    font-size:1.4rem;
+}
+.marca span{
+    font-size: 0.8rem;
+    color: var(--amarelo);
+}
+
+.menu nav{
+    display:flex;
+    flex-direction: column;
+    gap:4px
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 6px;
+}
+
+.menu a:hover{
+    background: var(--azul);
+}
+
+main{
+    flex:1;
+    min-width:0;
+    padding: 32px;
+}
+
+section{
+    margin-bottom: 48px;
+    scroll-margin-top: 24px ;
+}
+
+.nota{
+    color:var(--cinza);
+    margin-bottom: 24px;
+}
+
+.cartoes{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom:16px ;
+}
+
+.cartao{
+    flex: 1 1 180px;
+    background: white;
+    border:1px solid var(--borda);
+    border-top: 4px solid var(--azul);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.cartao h3{
+    color: var(--cinza);
+    font-weight: 400;
+}
+.cartao.aviso{
+    border-top-color:var(--amarelo) ;
+}
+
+.valor{
+    font-size: 1.8rem;
+    font-weight: 700;
+    color:var(--azul-escuro);
+}
+.positivo{
+    color: var(--verde);
+}
+
+.negativo{
+    color:var(--vermelho);
+}
+
+.caixa{
+    background: white;
+    border:1px solid var(--borda);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.alertas{
+    list-style: none;
+}
+
+.alertas li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding:10px 12px;
+    margin-bottom:8px;
+    background: #FDF4E0;
+    border-left:4px solid var(--amarelo);
+
+}
+
+.colunas{
+    display:flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.formulario{
+    display:flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1 1 260px;
+}
+
+.lista{
+    flex: 3 1 420px;
+    min-width: 0;
+}
+
+label{
+    font-size: 0.9rem;
+    color: var(--cinza);
+}
+
+input, select{
+    width: 100%;
+    padding: 10px;
+    border:1px solid #C5CED8;
+    border-radius:6px;
+    font:inherit;
+    background:white;
+
+}
+
+button{
+    margin-top:8px;
+    padding:12px;
+    border:none;
+    border-radius: 6px;
+    background: var(--verde);
+    color:white;
+    font:inherit;
+    font-weight: 700;
+    cursor:pointer;
+}
+
+button:hover{
+    background: #216A50;
+}
+
+a:focus-visible, select:focus-visible, input:focus-visible, select:focus-visible{
+    outline:3px solid var(--amarelo);
+    outline-offset: 2px;
+}
+
+.tabela{
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    text-align: left;
+    padding:10px 8px;
+    border-bottom: 1px solid var(--borda);
+    white-space: nowrap;
+}
+
+th{
+    font-size: 0.8rem;
+    color: var(--cinza);
+}
+
+.estado{
+    font-size: 0.8rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.estado.ok {
+    background: #E3F2EC;
+    color:#1D5F47;
+}
+.estado.baixo{
+    background: #FDF4E0;
+    color: #855C07;
+}
+
+@media(max-width:700px){
+    .app{
+        flex-direction: column;
+    }
+    .menu{
+        flex: none;
+        height: auto;
+        gap: 12px;
+        padding: 12px;
+        z-index: 1;
+    }
+    .menu nav {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    main{
+        padding: 16px;
+    }
+    section{
+        scroll-margin-top: 140px;
+    }
+    .formulario, .lista{
+        flex-basis: 100%;
+    }
+    .caixa{
+        padding: 12px;
+    }
+    th,td{
+        white-space: normal;
+        padding: 8px 4px;
+        font-size: 0.8rem;
+    }
+    .estado{
+        display: inline-block;
+        font-size: 0.75rem;
+        padding:2px 4px;
+    }
+    
+}
+
+@media(prefers-reduced-motion: no-preference){
+        html{
+            scroll-behavior: smooth;
+        }
+    }
